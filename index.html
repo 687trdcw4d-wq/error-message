@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fake Error Message Prank: Endless Pop-up Error Storm | Slodds</title>
+<meta name="description" content="A fake error message that will not go away. Click OK and two more appear. Keep going and the errors start chasing the mouse across a classic desktop. Free browser prank, nothing is harmed. Press Esc to exit.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://slodds.com/pranks/error-storm/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Error Message Storm | Slodds Pranks">
+<meta property="og:description" content="One error box. Click OK and there are two. Then they start following the mouse.">
+<meta property="og:url" content="https://slodds.com/pranks/error-storm/">
+<meta property="og:image" content="https://slodds.com/pranks/error-storm/og.svg">
+<link rel="icon" href="/assets/retro/s-32.png?v=1" sizes="32x32" type="image/png"><link rel="icon" href="/assets/retro/s-48.png?v=1" sizes="48x48" type="image/png"><link rel="icon" href="/assets/retro/s-192.png?v=1" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/retro/s-180.png?v=1" sizes="180x180">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Error Message Storm", "url": "https://slodds.com/pranks/error-storm/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A fake error message that will not go away. Click OK and two more appear. Keep going and the errors start chasing the mouse across a classic desktop. Free browser prank, nothing is harmed. Press Esc to exit."}</script>
+<style>
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; }
+.start-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.94); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 1000; text-align: center; overflow: auto; }
+.start-overlay h2 { font-size: 1.6rem; margin-bottom: .8rem; }
+.start-overlay p { max-width: 46ch; margin: 0 auto 1rem; line-height: 1.5; opacity: .85; }
+.start-overlay label { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin: 4px 0 6px; }
+.start-overlay input[type=text] { width: min(380px, 92vw); padding: 10px 12px; border-radius: 10px; border: 1px solid #3a3a3c; background: #1c1c1e; color: #fff; font: inherit; font-size: 15px; margin: 0 auto 12px; display: block; text-align: center; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; max-width: 620px; }
+.row button { background: #1c1c1e; color: #fff; border: 1px solid #3a3a3c; border-radius: 999px; padding: 7px 12px; font-size: 13px; cursor: pointer; font-family: inherit; }
+.row button[aria-pressed="true"] { background: #FF5722; border-color: #FF5722; }
+.start-btn { padding: .9rem 2rem; background: #FF5722; color: white; border: 0; border-radius: 12px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 4px; }
+.start-overlay .fine { margin-top: 1.2rem; font-size: .78rem; opacity: .6; }
+.start-overlay a { color: #ff9a76; }
+.exit-hint { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 10px; opacity: .35; pointer-events: none; z-index: 2000; color: #888; mix-blend-mode: difference; transition: opacity 1s; }
+.exit-zone { position: fixed; top: 0; right: 0; width: 56px; height: 56px; z-index: 2001; }
+.hidden { display: none !important; }
+
+#stage { position: fixed; inset: 0; background: #008080; overflow: hidden; font: 12px Tahoma, "MS Sans Serif", Verdana, sans-serif; color: #000; user-select: none; -webkit-user-select: none; }
+.task { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: #c0c0c0; border-top: 2px solid #fff; display: flex; align-items: center; gap: 8px; padding: 0 4px; z-index: 5; }
+.task .st { font-weight: bold; padding: 3px 10px; border: 2px solid; border-color: #fff #404040 #404040 #fff; background: #c0c0c0; }
+.task .cnt { margin-left: auto; padding: 3px 10px; border: 2px solid; border-color: #808080 #fff #fff #808080; }
+.icon { position: absolute; left: 18px; width: 76px; text-align: center; color: #fff; font-size: 12px; }
+.icon span { display: block; font-size: 34px; }
+.dlg { position: absolute; width: 330px; max-width: 92vw; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: 1px 1px 0 #000; }
+.dlg .tb { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: bold; padding: 4px 6px; display: flex; justify-content: space-between; align-items: center; cursor: move; }
+.dlg .tb b { width: 18px; height: 16px; background: #c0c0c0; color: #000; border: 2px solid; border-color: #fff #404040 #404040 #fff; font-size: 10px; line-height: 11px; text-align: center; cursor: pointer; }
+.dlg .bd { display: flex; gap: 14px; padding: 16px 14px 10px; align-items: center; }
+.dlg .x { width: 34px; height: 34px; border-radius: 50%; background: #e00000; color: #fff; font: bold 22px/34px Arial; text-align: center; flex: none; border: 2px solid #800000; }
+.dlg .ft { text-align: center; padding: 6px 0 12px; }
+.dlg .ft button { min-width: 78px; padding: 4px 0; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; font: inherit; cursor: pointer; }
+.dlg .ft button:active { border-color: #404040 #fff #fff #404040; }
+</style>
+</head>
+<body>
+<div class="start-overlay" id="start">
+  <h2>Error Message Storm</h2>
+  <p>A classic desktop with a single error box. Every OK makes two more, with the error sound. After a dozen they start trailing the mouse on their own. Fake desktop, fake errors, nothing on the computer is touched.</p>
+  <label>Mood</label><div class="row" data-opt="first"><button data-v="classic" aria-pressed="true">start with one error</button><button data-v="angry">start with ten</button></div>
+  <button class="start-btn" id="startBtn">Cause an error →</button>
+  <p class="fine">Sound on. Press Esc to exit. On a phone, hold the top right corner for 2 seconds. <a href="/pranks/">More pranks</a></p>
+</div>
+<div id="stage" class="hidden">
+<div class="icon" style="top:18px"><span>🖥️</span>My Computer</div>
+<div class="icon" style="top:104px"><span>🗑️</span>Recycle Bin</div>
+<div class="icon" style="top:190px"><span>📁</span>Homework</div>
+<div class="task"><span class="st">▦ Start</span><span class="cnt" id="cnt">Errors: 0</span></div>
+</div>
+<div class="exit-zone"></div>
+<div class="exit-hint">press Esc to exit</div>
+<script>
+const $ = id => document.getElementById(id);
+const OPT = {};
+document.querySelectorAll('.row[data-opt]').forEach(row => {
+  const pressed = row.querySelector('[aria-pressed="true"]') || row.querySelector('button');
+  OPT[row.dataset.opt] = pressed.dataset.v;
+  row.querySelectorAll('button').forEach(b => b.onclick = () => {
+    row.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true'); OPT[row.dataset.opt] = b.dataset.v;
+  });
+});
+let AC = null;
+function ac(){ if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function tone(freq, start, dur, vol, type){ const c = ac(); if (!c) return; const t = c.currentTime + (start || 0); const o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.value = freq; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.25, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.05); }
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+function leave(){ if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.href = '/pranks/'; }
+window.addEventListener('keydown', e => { if (e.key === 'Escape') leave(); });
+(function(){ const z = document.querySelector('.exit-zone'); if (!z) return; let t = null;
+  const down = () => { t = setTimeout(leave, 2000); }, up = () => clearTimeout(t);
+  z.addEventListener('pointerdown', down); z.addEventListener('pointerup', up); z.addEventListener('pointerleave', up); })();
+function begin(fullscreen){
+  ac(); $('start').classList.add('hidden'); $('stage').classList.remove('hidden');
+  if (fullscreen !== false && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  setTimeout(() => { const h = document.querySelector('.exit-hint'); if (h) h.style.opacity = 0; }, 9000);
+}
+
+const MSGS = [
+  ['Error', 'An error occurred while displaying the previous error.'],
+  ['Error', 'Task failed successfully.'],
+  ['Keyboard', 'Keyboard not found. Press F1 to continue.'],
+  ['System', 'You have clicked OK too many times. Click OK to continue.'],
+  ['Mouse', 'The mouse has moved. Windows must be restarted for the change to take effect.'],
+  ['Error', 'Something happened.'],
+  ['Error', 'An unexpected error was expected.'],
+  ['Homework.doc', 'This file cannot be saved because it is too good.'],
+  ['System', 'Not enough memory to display the out of memory error.'],
+  ['User Error', 'The problem exists between the keyboard and the chair.'],
+  ['Error', 'No error occurred. This is the error.'],
+  ['System', 'Are you sure you want to be sure? Click OK to be sure.'],
+  ['Error 404', 'Your patience could not be found.'],
+  ['Printer', 'The printer is on fire. (It is not. But it could be.)'],
+  ['System', 'Please do not click OK again.'],
+  ['System', 'You clicked OK again.'],
+];
+let count = 0, z = 10, trail = false, lastTrail = 0;
+const stage = $('stage');
+function bonk(){ tone(520, 0, 0.09, 0.2, 'square'); tone(390, 0.09, 0.16, 0.2, 'square'); }
+function spawn(x, y, quiet){
+  const [t, m] = count === 0 ? MSGS[0] : pick(MSGS);
+  const d = document.createElement('div'); d.className = 'dlg';
+  d.innerHTML = '<div class="tb"><span></span><b>x</b></div><div class="bd"><div class="x">×</div><div class="tx"></div></div><div class="ft"><button>OK</button></div>';
+  d.querySelector('.tb span').textContent = t; d.querySelector('.tx').textContent = m;
+  const W = innerWidth, H = innerHeight;
+  d.style.left = Math.max(4, Math.min(W - 340, x == null ? rand(10, W - 340) : x)) + 'px';
+  d.style.top = Math.max(4, Math.min(H - 170, y == null ? rand(10, H - 190) : y)) + 'px';
+  d.style.zIndex = ++z; stage.appendChild(d); count++; $('cnt').textContent = 'Errors: ' + count;
+  if (!quiet) bonk();
+  const more = e => { e.stopPropagation(); const r = d.getBoundingClientRect(); d.remove(); spawn(r.left + rand(-60, 60), r.top + rand(20, 70)); setTimeout(() => spawn(), 140);
+    if (count >= 12 && !trail) { trail = true; } };
+  d.querySelector('button').onclick = more; d.querySelector('.tb b').onclick = more;
+  const tb = d.querySelector('.tb'); tb.onpointerdown = e => { if (e.target.tagName === 'B') return; d.style.zIndex = ++z; const ox = e.clientX - d.offsetLeft, oy = e.clientY - d.offsetTop;
+    const mv = ev => { d.style.left = ev.clientX - ox + 'px'; d.style.top = ev.clientY - oy + 'px'; }; const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); };
+  const all = stage.querySelectorAll('.dlg'); if (all.length > 140) all[0].remove();
+}
+stage.addEventListener('pointermove', e => { if (!trail) return; const now = Date.now(); if (now - lastTrail < 90) return; lastTrail = now; spawn(e.clientX - 40, e.clientY - 20, count % 6 !== 0); });
+$('startBtn').onclick = () => { begin(); const n = OPT.first === 'angry' ? 10 : 1; for (let i = 0; i < n; i++) setTimeout(() => i === 0 ? spawn(innerWidth / 2 - 165, innerHeight / 2 - 90) : spawn(), i * 130); };
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"70b266e904274f4f92f5da17cb5ffd0c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
